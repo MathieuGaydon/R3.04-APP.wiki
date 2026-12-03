@@ -78,6 +78,7 @@ Le patron repose sur la **composition** (relation *<< a un >>*) entre le context
 +-------------------+           +-------------------+
 | + voler() : void  |           | + voler() : void  |
 +-------------------+           +-------------------+
+```
 
 
 ### 5. Exemple de code
