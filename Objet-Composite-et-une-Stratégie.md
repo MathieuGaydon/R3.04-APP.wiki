@@ -1,5 +1,74 @@
 # I - Objet composite
 
+### 1- La Définition
+
+* **Nom :** Objet composite(*Composite* en anglais)
+* **Famille :** Structure (*Structural* en anglais) — il détermine comment organiser les classes et objet d'un programme dans une structure plus large, en séparant l'interface de l'implémentation.
+* **Intention :** Composer des objets en structures arborescentes (en arbre) pour représenter des hiérarchies, afin que le code client puisse manipuler de manière uniforme un élément individuel (feuille) et une composition d'éléments (composite).
+* **Principe clé :** *Unifier les éléments simples et les conteneurs sous un type commun (`Boîte` / `Component`) pour propager les opérations récursivement dans l'arbre, tout en respectant le principe ouvert/fermé(*Open/Closed Principle*).
+
+---
+
+### 2- Vulgarisation : Comprendre rapidement
+
+Il faut imaginer ça comme une **colis de livraison rempli de produits et de sous-boîtes** :
+
+* **Sans le patron Objet composite:** Si l'on veut calculer le prix total d'un colis qui contient d'autre produits individuels et des boîtes plus petites (contenant elles-mêmes d'autre produits ou sous-boîtes), il faut ouvrir chaque niveau manuellement. Dès que l'imbrication devient profonde ou qu'on ajoute un nouveau type d'article ou un coût d'emballage, le code devient rigide et rempli de conditions.
+* **Avec le patron Objet composite :** Un produit individuel et une boîte contenant plusieurs articles partagent la **même interface**. Quand on demande le prix à la boîte principal, elle demande simplement à chacun de ses enfants (qu'il soit un produit final ou une sous-boîte) de calculer son prix et additionne le tout, et ainsi de suite jusqu'au bout de l'arbre.
+
+**En programmation :** Plutôt que de traiter différemment les objets isolés et les collections d'objets dans le code client, on leur donne un ancêtre commun. Le client appelle une unique méthode sur la boîte racine sans se soucier de sa nature ni de la profondeur de l'arborescence.
+
+---
+
+### 3- Le problème posé
+
+Si on prend en exemple un jeu de simulation de canards :
+
+1. **Point de départ :** On manipule des éléments terminaux simples(`Produit` avec un nom et un prix) et des conteneurs(`BoiteComposite`).
+2. **Nouveau besoin :** On veut pouvoir imbriquer des boîtes les unes dans les autres sur plusieurs niveaux(une petite boîtes d'accessoires dans un carton moyen, lui-même dans un grand colis) et calculer le prix total de l'ensemble.
+3. **Limites d'une classique :**
+   * Un liste simple n'est pas prévue pour mélanger des objets individuels et d'autres listes imbriquées sans perdre en clarté.
+   * Le code client doit vérifier le type de chaque élément (`instanceof` ou boucles imbriquées) pour savoir s'il s'agit d'un produit ou d'une sous-boîte.
+   * L'ajout d'un nouveau type de produit ou d'un comportement spécifique sur les boîtes (comme le coût de l'emballage) oblige à modifier le code existant.
+
+**La solution Objet composite:** Définir une interface commune (`Boîte`) implémentée à la fois par les feuilles (`Produit`) et les composites (`BoîteComposite`). Chaque produit retourne directement son prix, tandis que chaque boîte délègue le calcul à tous ses enfants.
+
+---
+
+### 4. Structure UML
+
+Le patron repose sur quarte acteurs principaux articulés autour de l'implémentation d'une interface commune et de la composition récursive :
+
+1. **Composant (`Boîte` / `Component`) :** Interface commune déclarant l'opération partagée(`calculerPrix`).
+2. **Feuille (`Produit` / `Leaf`) :** Élément terminal qui n'a pas d'enfant. Il implémente `calculerPrix()` en retournant directement son propre prix.
+3. **Composite (`BoiteComposite`/`Compsite`) :** Manipule toute la structure uniquement à travers l'interface `Boîte`, sans connaître les classes concrètes des produits ou des sous-boîtes.
+
+```text
++---------------------------------------------------+
+|                   <<interface>>                   |
+|                 Boîte (Component)                 |
++---------------------------------------------------+
+| + calculerPrix(): double                          |
++---------------------------------------------------+
+            ^                      ^
+            | implémente           | implémente
++-------------------------+   +----------------------------+      0..*
+|     <<interface>>       |   | BoîteComposite (Composite) | <>---------
+|     ComportementVol     |   + ---------------------------+   enfants
+|       (Stratégie)       |   | - enfants : List<Boîte>    |
++-------------------------+   + ---------------------------+
+| + voler() : void        |   | + ajouter(b : Boîte)       |
++-------------------------+   | + supprimer (b : Boîte)    |
+             ^                | + calculerPrix() : double  |
+             |                +----------------------------+
+             |                              |
+             +--------------+---------------+
+                            | utilise via boîte
+                    +------------------+
+                    | ServiceLivraison |
+                    |     (Client)     |
+                    +------------------+
+```
 # II - Patron de conception : Stratégie (*Strategy*)
 
 ### 1- La Définition
