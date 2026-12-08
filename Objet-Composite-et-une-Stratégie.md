@@ -168,7 +168,6 @@ public class Test {
         racine.ajouter(documents);
         racine.ajouter(photo);
 
-        // Même appel pour un sous-dossier ou pour la racine complète
         racine.afficher("");
         System.out.println("Taille totale de 'Documents' : " + documents.getTailleKo() + " Ko");
     }
