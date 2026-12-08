@@ -69,6 +69,125 @@ Le patron repose sur quarte acteurs principaux articulés autour de l'implément
                     |     (Client)     |
                     +------------------+
 ```
+
+
+### 5.1 Exemple
+
+### 5.2 Exemple
+
+```java
+// Supposons les imports déjà faits : ArrayList et List
+
+// Composant : on crée l'interface commune 
+// (ce qu'on peut faire avec l'objet, ici, exemple : getTailleKo(), ...)
+interface ElementSysteme {
+    String getNom();
+    int getTailleKo();
+    void afficher(String indentation);
+}
+
+// Feuille : l'élément qui implémente l'interface (ici, exemple : Fichier)
+class Fichier implements ElementSysteme {
+    private final String nom;
+    private final int tailleKo;
+
+    public Fichier(String nom, int tailleKo) {
+        this.nom = nom;
+        this.tailleKo = tailleKo;
+    }
+
+    @Override
+    public String getNom() {
+        return nom;
+    }
+
+    @Override
+    public int getTailleKo() {
+        return tailleKo;
+    }
+
+    @Override
+    public void afficher(String indentation) {
+        System.out.println(indentation + "- " + nom + " (" + tailleKo + " Ko)");
+    }
+}
+
+// Composite : implémente la même interface et contient 
+// une collection d'objets de cette interface (List<ElementSysteme>), 
+// en déléguant l'appel à chacun d'eux (ici, exemple : Dossier)
+class Dossier implements ElementSysteme {
+    private final String nom;
+    private final List<ElementSysteme> enfants = new ArrayList<>();
+
+    public Dossier(String nom) {
+        this.nom = nom;
+    }
+
+    public void ajouter(ElementSysteme element) {
+        enfants.add(element);
+    }
+
+    public void retirer(ElementSysteme element) {
+        enfants.remove(element);
+    }
+
+    @Override
+    public String getNom() {
+        return nom;
+    }
+
+    @Override
+    public int getTailleKo() {
+        int total = 0;
+        for (ElementSysteme enfant : enfants) {
+            total += enfant.getTailleKo();
+        }
+        return total;
+    }
+
+    @Override
+    public void afficher(String indentation) {
+        System.out.println(indentation + "+ [" + nom + "] (" + getTailleKo() + " Ko)");
+        for (ElementSysteme enfant : enfants) {
+            enfant.afficher(indentation + "  ");
+        }
+    }
+}
+
+// Test côté client
+public class Test {
+    public static void main(String[] args) {
+        Fichier cv = new Fichier("cv.pdf", 250);
+        Fichier photo = new Fichier("vacances.jpg", 1800);
+        Fichier notes = new Fichier("notes.txt", 40);
+
+        Dossier documents = new Dossier("Documents");
+        documents.ajouter(cv);
+        documents.ajouter(notes);
+
+        Dossier racine = new Dossier("Dossier Personnel");
+        racine.ajouter(documents);
+        racine.ajouter(photo);
+
+        // Même appel pour un sous-dossier ou pour la racine complète
+        racine.afficher("");
+        System.out.println("Taille totale de 'Documents' : " + documents.getTailleKo() + " Ko");
+    }
+}
+```
+
+#### Sortie attendue 
+```text
++ [Dossier Personnel] (2090 Ko)
+  + [Documents] (290 Ko)
+    - cv.pdf (250 Ko)
+    - notes.txt (40 Ko)
+  - vacances.jpg (1800 Ko)
+Taille totale de 'Documents' : 290 Ko
+
+```
+
+
 # II - Patron de conception : Stratégie (*Strategy*)
 
 ### 1- La Définition
