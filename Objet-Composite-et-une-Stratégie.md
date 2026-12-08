@@ -269,6 +269,8 @@ Taille totale de 'Documents' : 290 Ko
 > [!WARNING]
 > Placer les méthodes `ajouter()` et `retirer()` dans l'interface commune `ElementSysteme` force la feuille `Fichier` à implémenter des opérations qui n'ont pas de sens pour elle : le code compile puisque le type déclaré est `ElementSysteme`, mais appeler `fichier.ajouter(...)` provoque une `UnsupportedOperationException` à l'exécution (ou un comportement silencieux trompeur si la méthode est vide), ce qui vaut mieux éviter en gardant ces méthodes uniquement sur `Dossier`.
 
+---
+
 # II - Patron de conception : Stratégie (*Strategy*)
 
 ### 1- La Définition
