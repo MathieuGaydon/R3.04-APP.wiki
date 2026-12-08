@@ -2,7 +2,7 @@
 
 ### 1- La Définition
 
-* **Nom :** Objet composite(*Composite* en anglais)
+* **Nom :** Objet composite (*Composite* en anglais)
 * **Famille :** Structure (*Structural* en anglais) — il détermine comment organiser les classes et objet d'un programme dans une structure plus large, en séparant l'interface de l'implémentation.
 * **Intention :** Composer des objets en structures arborescentes (en arbre) pour représenter des hiérarchies, afin que le code client puisse manipuler de manière uniforme un élément individuel (feuille) et une composition d'éléments (composite).
 * **Principe clé :** Unifier les éléments simples et les conteneurs sous un type commun (`Boîte` / `Component`) pour propager les opérations récursivement dans l'arbre, tout en respectant le principe ouvert/fermé(*Open/Closed Principle*).
@@ -70,7 +70,7 @@ Le patron repose sur quarte acteurs principaux articulés autour de l'implément
                     +------------------+
 ```
 
-### 5.1 Exemple
+### 5.1 Exemple 1
 
 
 ```java
@@ -153,7 +153,7 @@ public class ExempleCompositeColis {
 }
 ```
 
-### 5.2 Exemple
+### 5.2 Exemple 2
 
 ```java
 // Supposons les imports déjà faits : ArrayList et List
@@ -267,7 +267,7 @@ Taille totale de 'Documents' : 290 Ko
 ```
 
 > [!WARNING]
-> Placer les méthodes `ajouter()` et `retirer()` dans l'interface commune `ElementSysteme` force la feuille `Fichier` à implémenter des opérations qui n'ont pas de sens pour elle : le code compile puisque le type déclaré est `ElementSysteme`, mais appeler `fichier.ajouter(...)` provoque une `UnsupportedOperationException` à l'exécution (ou un comportement silencieux trompeur si la méthode est vide), ce qui vaut mieux éviter en gardant ces méthodes uniquement sur `Dossier`.
+> Dans l'exemple 2, placer les méthodes `ajouter()` et `retirer()` dans l'interface commune `ElementSysteme` force la feuille `Fichier` à implémenter des opérations qui n'ont pas de sens pour elle : le code compile puisque le type déclaré est `ElementSysteme`, mais appeler `fichier.ajouter(...)` provoque une `UnsupportedOperationException` à l'exécution (ou un comportement silencieux trompeur si la méthode est vide), ce qui vaut mieux éviter en gardant ces méthodes uniquement sur `Dossier`.
 
 ---
 
