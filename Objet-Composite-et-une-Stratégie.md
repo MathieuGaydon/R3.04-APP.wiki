@@ -72,6 +72,87 @@ Le patron repose sur quarte acteurs principaux articulés autour de l'implément
 
 ### 5.1 Exemple
 
+
+```java
+public class ExempleCompositeColis {
+
+    //1. Composant commun aux produits et aux boîtes
+    public interface Boîte {
+        double calculerPrix();
+    }
+
+    //2. Feuille : un produit individuel (élément terminal sans enfant)
+    public static class Produit implements Boite {
+        private final String nom;
+        private final double prix;
+
+        public Produit(String nom, double prix) {
+            this.nom = nom;
+            this.prix = prix;
+        }
+
+        public String getNom(){
+            return nom;
+        }
+
+        @Override
+        public double calculerPrix() {
+            return prix;
+        }
+    }
+
+    //3. Composite : une boîte pouvant contenir des produits et d'autres boîtes
+    public static class BoîteComposite implements Boîte {
+        private final List<Boite> enfant = new ArrayList<>();
+
+        public void ajouter(Boite element) {
+            enfant.add(element);
+        }
+
+        public void supprimer(Boite element) {
+            enfant.remove(element);
+        }
+
+        @Override
+        public double calculerPrix() {
+            double total = 0;
+            for (Boite enfant : enfants) {
+                total += enfant.calculerPrix();
+            }
+            return total;
+        }
+    }
+
+    //4. Client : calcule le prix d'un colis sans se soucier de son contenu
+    public static class ServiceLivraison {
+        public double calculerPrixCommande(Boite colis){
+            return colis.calculerPrix();
+        }
+    }
+
+    public static void main(String[] args) {
+        // Création des produits (feuilles)
+        Boite livre = new Produit("Livre designe Patterns", 35.00);
+        Boite clavier = new Produit("Clavier mécanique", 90.00);
+        Boite souris = new Produit("Souris sans fil", 45.00);
+
+        //Création d'une petite boîte pour les accessoires
+        BoîteComposite boiteAccessoires = new BoîteComposite();
+        boiteAccessoires.ajouter(clavier);
+        boiteAccessoires.ajouter(souris);
+
+        //Création du colis principal
+        BoîteComposite colisPrincipal = new BoîteComposite();
+        colisPrincipal.ajouter(livre);
+        colisPrincipal.ajouter(boiteAccessoires);
+
+        //Calcul le prix total
+        ServiceLivraison livraison = new ServiceLivraison();
+        System.out.println("Prix total : " + livraison.calculerPrixCommande(colisPrincipal) + "€");
+    }
+}
+```
+
 ### 5.2 Exemple
 
 ```java
