@@ -5,7 +5,7 @@
 * **Nom :** Objet composite(*Composite* en anglais)
 * **Famille :** Structure (*Structural* en anglais) — il détermine comment organiser les classes et objet d'un programme dans une structure plus large, en séparant l'interface de l'implémentation.
 * **Intention :** Composer des objets en structures arborescentes (en arbre) pour représenter des hiérarchies, afin que le code client puisse manipuler de manière uniforme un élément individuel (feuille) et une composition d'éléments (composite).
-* **Principe clé :** *Unifier les éléments simples et les conteneurs sous un type commun (`Boîte` / `Component`) pour propager les opérations récursivement dans l'arbre, tout en respectant le principe ouvert/fermé(*Open/Closed Principle*).
+* **Principe clé :** Unifier les éléments simples et les conteneurs sous un type commun (`Boîte` / `Component`) pour propager les opérations récursivement dans l'arbre, tout en respectant le principe ouvert/fermé(*Open/Closed Principle*).
 
 ---
 
