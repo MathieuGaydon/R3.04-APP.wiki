@@ -11,7 +11,7 @@
 
 ### 2- Vulgarisation : Comprendre rapidement
 
-Il faut imaginer ça comme une **colis de livraison rempli de produits et de sous-boîtes** :
+Il faut imaginer ça comme un **colis de livraison rempli de produits et de sous-boîtes** :
 
 * **Sans le patron Objet composite:** Si l'on veut calculer le prix total d'un colis qui contient d'autre produits individuels et des boîtes plus petites (contenant elles-mêmes d'autre produits ou sous-boîtes), il faut ouvrir chaque niveau manuellement. Dès que l'imbrication devient profonde ou qu'on ajoute un nouveau type d'article ou un coût d'emballage, le code devient rigide et rempli de conditions.
 * **Avec le patron Objet composite :** Un produit individuel et une boîte contenant plusieurs articles partagent la **même interface**. Quand on demande le prix à la boîte principal, elle demande simplement à chacun de ses enfants (qu'il soit un produit final ou une sous-boîte) de calculer son prix et additionne le tout, et ainsi de suite jusqu'au bout de l'arbre.
@@ -22,12 +22,12 @@ Il faut imaginer ça comme une **colis de livraison rempli de produits et de sou
 
 ### 3- Le problème posé
 
-Si on prend en exemple un jeu de simulation de canards :
+Lorsqu'un modèle métier possède naturellement une **structure hiérarchique en arbre**(par exemple un système de commandes avec des cartons contenant des produits et d'autres cartons) :
 
 1. **Point de départ :** On manipule des éléments terminaux simples(`Produit` avec un nom et un prix) et des conteneurs(`BoiteComposite`).
 2. **Nouveau besoin :** On veut pouvoir imbriquer des boîtes les unes dans les autres sur plusieurs niveaux(une petite boîtes d'accessoires dans un carton moyen, lui-même dans un grand colis) et calculer le prix total de l'ensemble.
 3. **Limites d'une classique :**
-   * Un liste simple n'est pas prévue pour mélanger des objets individuels et d'autres listes imbriquées sans perdre en clarté.
+   * Une liste simple n'est pas prévue pour mélanger des objets individuels et d'autres listes imbriquées sans perdre en clarté.
    * Le code client doit vérifier le type de chaque élément (`instanceof` ou boucles imbriquées) pour savoir s'il s'agit d'un produit ou d'une sous-boîte.
    * L'ajout d'un nouveau type de produit ou d'un comportement spécifique sur les boîtes (comme le coût de l'emballage) oblige à modifier le code existant.
 
@@ -41,7 +41,7 @@ Le patron repose sur quarte acteurs principaux articulés autour de l'implément
 
 1. **Composant (`Boîte` / `Component`) :** Interface commune déclarant l'opération partagée(`calculerPrix`).
 2. **Feuille (`Produit` / `Leaf`) :** Élément terminal qui n'a pas d'enfant. Il implémente `calculerPrix()` en retournant directement son propre prix.
-3. **Composite (`BoiteComposite`/`Compsite`) :** Manipule toute la structure uniquement à travers l'interface `Boîte`, sans connaître les classes concrètes des produits ou des sous-boîtes.
+3. **Composite (`BoiteComposite`/`Composite`) :** Manipule toute la structure uniquement à travers l'interface `Boîte`, sans connaître les classes concrètes des produits ou des sous-boîtes.
 
 ```text
 +---------------------------------------------------+
