@@ -33,4 +33,6 @@ Retrouvez ci-dessous un détail de ces deux patrons de conception :
 
 ---
 
- ## Liens utiles
+ ## Sources
+* https://youtu.be/oo9AsGqnisk?si=HrfWfHXxlnW6dhKt
+* https://depinfo.u-cergy.fr/~pl/wiki/?ModuleConceptionObjets/download&file=designPatterns.pdf
