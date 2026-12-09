@@ -377,7 +377,7 @@ public class SimulateurCanards {
     static class PropulsionAReaction implements ComportementVol {
         @Override
         public void voler() {
-            System.out.println("Je vole a la vitesse d'un reacteur !");
+            System.out.println("Je vole !");
         }
     }
 
@@ -401,7 +401,7 @@ public class SimulateurCanards {
         }
 
         public void nager() {
-            System.out.println("Tous les canards flottent, meme les leurres !");
+            System.out.println("Je nage");
         }
 
         public void afficher() {
