@@ -353,7 +353,7 @@ Le patron repose sur la **composition** (relation *<< a un >>*) entre le context
 
 
 ### 5. Exemple de code
-```
+``` java
 public class SimulateurCanards {
 
     interface ComportementVol {
@@ -381,29 +381,52 @@ public class SimulateurCanards {
         }
     }
 
-    static abstract class Canard {
-        protected ComportementVol comportementVol;
+    static class Canard {
+        private ComportementVol comportementVol;
+
+        public Canard() {
+            this.comportementVol = new NePasVoler();
+        }
+
+        public Canard(ComportementVol comportementVol) {
+            this.comportementVol = comportementVol != null ? comportementVol : new NePasVoler();
+        }
 
         public void effectuerVol() {
             comportementVol.voler();
         }
 
-        public void setComportementVol(ComportementVol nouveauComportement) {
-            this.comportementVol = nouveauComportement;
+        public void setComportementVol(ComportementVol cv) {
+            this.comportementVol = cv != null ? cv : new NePasVoler();
         }
 
-        public abstract void afficher();
+        public void nager() {
+            System.out.println("Tous les canards flottent, meme les leurres !");
+        }
+
+        public void afficher() {
+            System.out.println("Je suis un canard.");
+        }
     }
 
     static class PrototypeCanard extends Canard {
         public PrototypeCanard() {
-            this.comportementVol = new NePasVoler();
+            super(new NePasVoler());
         }
 
         @Override
         public void afficher() {
             System.out.println("Je suis un prototype de canard.");
         }
+    }
+
+    public static void main(String[] args) {
+        Canard prototype = new PrototypeCanard();
+        prototype.afficher();
+        prototype.nager();
+        prototype.effectuerVol();
+        prototype.setComportementVol(new PropulsionAReaction());
+        prototype.effectuerVol();
     }
 }
 ```
